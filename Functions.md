@@ -12,6 +12,11 @@
   native JsonCallResult:JSON_Parse(const buf[], &JsonNode:node);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_Parse("{\"key1\":1,\"key2\":2,\"key3\":3}", node);
+  ```
 
 ***
 
@@ -30,6 +35,11 @@
   native JsonCallResult:JSON_ParseFile(const path[], &JsonNode:node);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  ```
 
 ***
 
@@ -49,6 +59,12 @@
   native JsonCallResult:JSON_SaveFile(const path[], const JsonNode:node, indent = -1);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_Parse("{\"key1\":1,\"key2\":2,\"key3\":3}", node);
+  JSON_SaveFile("another_dump.json", node, 2);
+  ```
 
 ***
 
@@ -68,6 +84,20 @@
   native JsonCallResult:JSON_Stringify(const JsonNode:node, buf[], len = sizeof(buf), indent = -1);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+
+  new buffer[256];
+  JSON_Stringify(node, buffer);
+  printf("%s", buffer);
+
+  // Or:
+  new buffer[256];
+  JSON_Stringify(node, buffer, 256, 2);
+  printf("%s", buffer);
+  ```
 
 ***
 
@@ -83,6 +113,14 @@
   native JsonNodeType:JSON_NodeType(const JsonNode:node);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  if (JSON_GetNodeType(node) == JSON_NODE_INT) {
+    print("This is integer!");
+  }
+  ```
 
 ***
 
@@ -93,6 +131,21 @@
   native JsonNode:JSON_Null();
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node = JSON_Array(
+    JSON_Null(),
+    JSON_Bool(true),
+    JSON_Int(8),
+    JSON_Float(8.5),
+    JSON_String("hello"),
+    JSON_Object(
+      "nickname", JSON_String("Katsuro_Kobayashi"),
+      "score", JSON_Int(32),
+      "fraction", JSON_String("SFPD")
+    )
+  );
+  ```
 
 ***
 
@@ -106,6 +159,21 @@
   native JsonNode:JSON_Bool(const bool:value);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node = JSON_Array(
+    JSON_Null(),
+    JSON_Bool(true),
+    JSON_Int(8),
+    JSON_Float(8.5),
+    JSON_String("hello"),
+    JSON_Object(
+      "nickname", JSON_String("Katsuro_Kobayashi"),
+      "score", JSON_Int(32),
+      "fraction", JSON_String("SFPD")
+    )
+  );
+  ```
 
 ***
 
@@ -119,6 +187,21 @@
   native JsonNode:JSON_Int(const value);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node = JSON_Array(
+    JSON_Null(),
+    JSON_Bool(true),
+    JSON_Int(8),
+    JSON_Float(8.5),
+    JSON_String("hello"),
+    JSON_Object(
+      "nickname", JSON_String("Katsuro_Kobayashi"),
+      "score", JSON_Int(32),
+      "fraction", JSON_String("SFPD")
+    )
+  );
+  ```
 
 ***
 
@@ -132,6 +215,21 @@
   native JsonNode:JSON_Float(const Float:value);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node = JSON_Array(
+    JSON_Null(),
+    JSON_Bool(true),
+    JSON_Int(8),
+    JSON_Float(8.5),
+    JSON_String("hello"),
+    JSON_Object(
+      "nickname", JSON_String("Katsuro_Kobayashi"),
+      "score", JSON_Int(32),
+      "fraction", JSON_String("SFPD")
+    )
+  );
+  ```
 
 ***
 
@@ -145,6 +243,21 @@
   native JsonNode:JSON_String(const value[]);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node = JSON_Array(
+    JSON_Null(),
+    JSON_Bool(true),
+    JSON_Int(8),
+    JSON_Float(8.5),
+    JSON_String("hello"),
+    JSON_Object(
+      "nickname", JSON_String("Katsuro_Kobayashi"),
+      "score", JSON_Int(32),
+      "fraction", JSON_String("SFPD")
+    )
+  );
+  ```
 
 ***
 
@@ -158,6 +271,21 @@
   native JsonNode:JSON_Object({_, JsonNode}:...);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node = JSON_Array(
+    JSON_Null(),
+    JSON_Bool(true),
+    JSON_Int(8),
+    JSON_Float(8.5),
+    JSON_String("hello"),
+    JSON_Object(
+      "nickname", JSON_String("Katsuro_Kobayashi"),
+      "score", JSON_Int(32),
+      "fraction", JSON_String("SFPD")
+    )
+  );
+  ```
 
 ***
 
@@ -171,6 +299,21 @@
   native JsonNode:JSON_Array(JsonNode:...);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node = JSON_Array(
+    JSON_Null(),
+    JSON_Bool(true),
+    JSON_Int(8),
+    JSON_Float(8.5),
+    JSON_String("hello"),
+    JSON_Object(
+      "nickname", JSON_String("Katsuro_Kobayashi"),
+      "score", JSON_Int(32),
+      "fraction", JSON_String("SFPD")
+    )
+  );
+  ```
 
 ***
 
@@ -188,6 +331,14 @@
   native JsonNode:JSON_Append(const JsonNode:first_node, const JsonNode:second_node);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  new JsonNode:node2;
+  JSON_ParseFile("dump2.json", node2);
+  new JsonNode:appended = JSON_Append(node, node2);
+  ```
 
 ***
 
@@ -204,6 +355,12 @@
   native JsonCallResult:JSON_SetNull(JsonNode:node, const key[]);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  JSON_SetNull(node, "key");
+  ```
 
 ***
 
@@ -221,6 +378,12 @@
   native JsonCallResult:JSON_SetBool(JsonNode:node, const key[], const bool:value);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  JSON_SetBool(node, "key", true);
+  ```
 
 ***
 
@@ -238,6 +401,12 @@
   native JsonCallResult:JSON_SetInt(JsonNode:node, const key[], const value);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  JSON_SetInt(node, "key", 5);
+  ```
 
 ***
 
@@ -255,6 +424,12 @@
   native JsonCallResult:JSON_SetFloat(JsonNode:node, const key[], const Float:value);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  JSON_SetFloat(node, "key", 5.8);
+  ```
 
 ***
 
@@ -272,10 +447,16 @@
   native JsonCallResult:JSON_SetString(JsonNode:node, const key[], const value[]);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  JSON_SetString(node, "key", "Elon_Musk");
+  ```
 
 ***
 
-**Description:** Sets boolean to JsonNode[key]
+**Description:** Sets object to JsonNode[key]
 
 **Parameter(s):**
 * _node_ — Parent node
@@ -289,10 +470,16 @@
   native JsonCallResult:JSON_SetObject(JsonNode:node, const key[], const JsonNode:value);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  JSON_SetObject(node, "key", JSON_Object("obj_key", JSON_Int(58)));
+  ```
 
 ***
 
-**Description:** Sets boolean to JsonNode[key]
+**Description:** Sets array to JsonNode[key]
 
 **Parameter(s):**
 * _node_ — Parent node
@@ -306,6 +493,12 @@
   native JsonCallResult:JSON_SetArray(JsonNode:node, const key[], const JsonNode:value);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  JSON_SetArray(node, "key", JSON_Array(JSON_Int(58), JSON_String("hello")));
+  ```
 
 ***
 
@@ -323,6 +516,13 @@
   native JsonCallResult:JSON_GetBool(const JsonNode:node, const key[], &bool:output);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  new bool:my_bool;
+  JSON_ParseFile("dump.json", node);
+  JSON_GetBool(node, "key", my_bool);
+  ```
 
 ***
 
@@ -340,6 +540,13 @@
   native JsonCallResult:JSON_GetInt(const JsonNode:node, const key[], &output);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  new my_int;
+  JSON_ParseFile("dump.json", node);
+  JSON_GetInt(node, "key", my_int);
+  ```
 
 ***
 
@@ -357,6 +564,13 @@
   native JsonCallResult:JSON_GetFloat(const JsonNode:node, const key[], &Float:output);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  new Float:my_float;
+  JSON_ParseFile("dump.json", node);
+  JSON_GetFloat(node, "key", my_float);
+  ```
 
 ***
 
@@ -375,6 +589,13 @@
   native JsonCallResult:JSON_GetString(const JsonNode:node, const key[], output[], len = sizeof(output));
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  new my_str[256];
+  JSON_ParseFile("dump.json", node);
+  JSON_GetString(node, "key", my_str);
+  ```
 
 ***
 
@@ -392,6 +613,13 @@
   native JsonCallResult:JSON_GetObject(const JsonNode:node, const key[], &JsonNode:output);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  new JsonNode:my_obj;
+  JSON_ParseFile("dump.json", node);
+  JSON_GetObject(node, "key", my_obj);
+  ```
 
 ***
 
@@ -409,6 +637,13 @@
   native JsonCallResult:JSON_GetArray(const JsonNode:node, const key[], &JsonNode:output);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  new JsonNode:my_arr;
+  JSON_ParseFile("dump.json", node);
+  JSON_GetArray(node, "key", my_arr);
+  ```
 
 ***
 
@@ -425,6 +660,14 @@
   native JsonNodeType:JSON_GetType(const JsonNode:node, const key[]);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  if (JSON_GetType(node, "some_Float") == JSON_NODE_FLOAT) {
+    print("This is a float!");
+  }
+  ```
 
 ***
 
@@ -441,6 +684,14 @@
   native JsonCallResult:JSON_ArrayLength(const JsonNode:node, &length);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  new size;
+  JSON_ArrayLength(node, size);
+  printf("Array len is: %d", size)
+  ```
 
 ***
 
@@ -459,6 +710,16 @@
   native JsonCallResult:JSON_ArrayObject(const JsonNode:node, index, &JsonNode:output);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  new JsonNode:native_node;
+  JSON_ArrayObject(node, 12, native_node);
+  new int_val;
+  JSON_GetNodeInt(native_node, int_val);
+  printf("Node value is: %d", int_val);
+  ```
 
 ***
 
@@ -477,10 +738,25 @@
   native JsonCallResult:JSON_ArrayIterate(const JsonNode:node, &index, &JsonNode:output);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:casino, index = 0, data[CASINO_DATA], casinoid;
+  while(!JSON_ArrayIterate(motels, index, motel))
+  {
+    JSON_GetInt(casino, "casinoId", casinoid);
+    JSON_GetString(casino, "name", data[CasinoName]);
+    JSON_GetFloat(casino, "x", data[CasinoX]);
+    JSON_GetFloat(casino, "y", data[CasinoY]);
+    JSON_GetFloat(casino, "z", data[CasinoZ]);
+    JSON_GetInt(casino, "interior", data[CasinoInterior]);
+    JSON_GetInt(casino, "world", data[CasinoVirtualWorld]);
+    map_add_arr(casinosList, casinoid, data);
+  }
+  ```
 
 ***
 
-**Description:** Appends any given JsonNode to an existing JsonNode array
+**Description:** Appends any given JsonNode to an existing JsonNode array within parent node
 
 **Parameter(s):**
 * _node_ — Parent array to add to (object)
@@ -495,6 +771,14 @@
   native JsonCallResult:JSON_ArrayAppend(JsonNode:node, const key[], const JsonNode:input);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  new JsonNode:node2;
+  JSON_ParseFile("dump2.json", node2);
+  JSON_ArrayAppend(node, "some_arr", node2);
+  ```
 
 ***
 
@@ -513,6 +797,14 @@
   native JsonCallResult:JSON_ArrayRemove(JsonNode:node, const key[], const JsonNode:input);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  new JsonNode:node2;
+  JSON_ParseFile("dump2.json", node2);
+  JSON_ArrayRemove(node, "some_arr", node2);
+  ```
 
 ***
 
@@ -532,6 +824,12 @@
   native JsonCallResult:JSON_ArrayRemoveIndex(JsonNode:node, const key[], const index);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  JSON_ArrayRemoveIndex(node, "some_arr", 12);
+  ```
 
 ***
 
@@ -549,6 +847,12 @@
   native JsonCallResult:JSON_ArrayClear(JsonNode:node, const key[]);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  JSON_ArrayClear(node, "some_arr");
+  ```
 
 ***
 
@@ -566,6 +870,12 @@
   native JsonCallResult:JSON_Remove(JsonNode:node, const key[]);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  JSON_Remove(node, "some_value");
+  ```
 
 ***
 
@@ -583,6 +893,16 @@
   native JsonCallResult:JSON_GetNodeBool(const JsonNode:node, &bool:output);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  new JsonNode:native_node;
+  JSON_ArrayObject(node, 12, native_node);
+  new bool:bool_val;
+  JSON_GetNodeBool(native_node, bool_val);
+  printf("Node value is: %d", bool_val);
+  ```
 
 ***
 
@@ -600,6 +920,16 @@
   native JsonCallResult:JSON_GetNodeInt(const JsonNode:node, &output);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  new JsonNode:native_node;
+  JSON_ArrayObject(node, 12, native_node);
+  new int_val;
+  JSON_GetNodeInt(native_node, int_val);
+  printf("Node value is: %d", int_val);
+  ```
 
 ***
 
@@ -617,6 +947,16 @@
   native JsonCallResult:JSON_GetNodeFloat(const JsonNode:node, &Float:output);
   ```
 
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  new JsonNode:native_node;
+  JSON_ArrayObject(node, 12, native_node);
+  new Float:float_val;
+  JSON_GetNodeFloat(native_node, bool_val);
+  printf("Node value is: %f", float_val);
+  ```
 
 ***
 
@@ -633,4 +973,15 @@
 * JSON_CALL_NODE_NOT_EXISTS_ERR if node was not provided
   ```pawn
   native JsonCallResult:JSON_GetNodeString(const JsonNode:node, output[], len = sizeof(output));
+  ```
+
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_ParseFile("dump.json", node);
+  new JsonNode:native_node;
+  JSON_ArrayObject(node, 12, native_node);
+  new str_val[256];
+  JSON_GetNodeString(native_node, str_val);
+  printf("Node value is: %s", str_val);
   ```
