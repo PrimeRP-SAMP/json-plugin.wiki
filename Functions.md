@@ -1,5 +1,3 @@
-# Functions
-
 **Description:** Parses JSON buffer
 
 **Parameter(s):**
