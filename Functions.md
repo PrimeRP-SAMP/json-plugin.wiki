@@ -101,6 +101,27 @@
 
 ***
 
+**Description:** Prints JsonNode to console
+
+**Parameter(s):**
+* _node_ — Node to dump
+
+**Returns:**
+* JSON_CALL_NO_ERR on success
+* JSON_CALL_NODE_NOT_EXISTS_ERR if node was not specified
+  ```pawn
+  native JsonCallResult:JSON_Dump(const JsonNode:node);
+  ```
+
+**Example:**
+  ```pawn
+  new JsonNode:node;
+  JSON_Parse("{\"key1\":1,\"key2\":2,\"key3\":3}", node);
+  JSON_Dump(node);
+  ```
+
+***
+
 **Description:** Returns node type
 
 **Parameter(s):**
